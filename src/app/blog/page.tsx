@@ -17,8 +17,8 @@ export default function BlogPage() {
       <Header />
       <SideLabels />
       <div className="pt-40 md:pt-32 pb-20">
-        <div className="max-w-6xl mx-auto px-6 md:px-12">
-          <h1 className="font-condensed text-5xl md:text-6xl text-white uppercase mb-4">{pb.heading as string}</h1>
+        <div id="main" tabIndex={-1} className="scroll-mt-28 max-w-6xl mx-auto px-6 md:px-12 outline-none">
+          <h1 className="font-condensed text-5xl md:text-6xl text-white uppercase mb-4">{pb.h1 as string}</h1>
           <p className="text-white/70 mb-8 text-lg">
             {pb.description as string}
           </p>

@@ -44,7 +44,7 @@ const Footer: React.FC = () => {
                 href="tel:+420777224577"
                 className="inline-flex items-baseline gap-3 group"
               >
-                <span className="text-white/40 text-xs font-bold uppercase tracking-widest">
+                <span className="text-white/60 text-xs font-bold uppercase tracking-widest">
                   {t('footer.callMe') as string}
                 </span>
                 <span className="font-condensed text-2xl md:text-3xl text-white uppercase tracking-wide transition-colors duration-300 group-hover:text-red-400">
@@ -77,7 +77,7 @@ const Footer: React.FC = () => {
 
         <div className="border-t border-white/10 pt-8 flex flex-col gap-6">
           <nav aria-label={t('header.servicesLabel') as string}>
-            <p className="text-white/40 text-xs font-bold uppercase tracking-widest mb-2">
+            <p className="text-white/60 text-xs font-bold uppercase tracking-widest mb-2">
               {t('header.servicesLabel') as string}
             </p>
             <ul className="flex flex-wrap gap-x-6">
@@ -93,7 +93,18 @@ const Footer: React.FC = () => {
               ))}
             </ul>
           </nav>
-          <p className="text-white/30 text-xs">
+          <p className="text-white/60 text-xs">
+            {t('footer.companyId') as string}: TODO
+            <span aria-hidden="true"> · </span>
+            {t('footer.registeredOffice') as string}: TODO
+          </p>
+          <LocalizedLink
+            href="/zasady-ochrany-osobnich-udaju"
+            className="inline-flex min-h-[44px] items-center text-xs text-white/60 underline"
+          >
+            {t('footer.privacy') as string}
+          </LocalizedLink>
+          <p className="text-white/60 text-xs">
             {t('footer.copyright') as string}
           </p>
         </div>

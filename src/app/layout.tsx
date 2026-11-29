@@ -1,11 +1,27 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter, Oswald } from 'next/font/google';
 import { headers } from 'next/headers';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import { LanguageProvider } from '@/i18n/LanguageContext';
 import { siteConfig } from '@/config/site';
 import { getDictionary } from '@/i18n/dictionaries';
 import { buildMetadata, parseLocale } from '@/lib/seo';
 import { buildPersonJsonLd } from '@/lib/structured-data';
+
+const inter = Inter({
+  subsets: ['latin', 'latin-ext', 'cyrillic', 'vietnamese'],
+  weight: ['400', '500', '600', '700', '900'],
+  display: 'swap',
+  variable: '--font-inter',
+});
+
+const oswald = Oswald({
+  subsets: ['latin', 'latin-ext', 'cyrillic', 'vietnamese'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-oswald',
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const headerList = headers();
@@ -48,18 +64,8 @@ export default function RootLayout({
   const personJsonLd = buildPersonJsonLd(dict.person.jobTitle);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={`${inter.variable} ${oswald.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -70,7 +76,14 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-black text-white">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-black"
+        >
+          {dict.common.skipToContent}
+        </a>
         <LanguageProvider initialLanguage={locale}>{children}</LanguageProvider>
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

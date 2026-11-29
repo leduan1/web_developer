@@ -4,7 +4,8 @@
     "description": "Tvorba webů a e-shopů na WordPressu, Next.js a Reactu. SEO, PPC, grafický design a automatizace (n8n, Supabase, AI) pro firmy."
   },
   "common": {
-    "scroll": "SCROLL"
+    "scroll": "SCROLL",
+    "skipToContent": "Přeskočit na obsah"
   },
   "header": {
     "navigation": {
@@ -81,7 +82,7 @@
     ],
     "vyvoj": {
       "title": "Vývoj webu",
-      "description": "Jestli máte na webové stránky extrémní nároky, jste tu správně. Můžete ode mě očekávat promyšlený, intuitivní a designově atraktivní web který je vždy přizpůsobený na následný online marketing, ušitý na míru vaší cílové skupině.",
+      "description": "Jestli máte na webové stránky extrémní nároky, jste tu správně. Můžete ode mě očekávat promyšlený, intuitivní a designově atraktivní web, který je vždy přizpůsobený na následný online marketing, ušitý na míru vaší cílové skupině.",
       "features": [
         {
           "title": "Stabilita",
@@ -89,7 +90,7 @@
         },
         {
           "title": "Responzivita",
-          "description": "Ať už si Váš web bude návštěvník prohlížet na mobilu, tabletu, počítači nebo jiném zařízení, přizpůsobí se obsah webu na dané zařízení."
+          "description": "Ať už si váš web bude návštěvník prohlížet na mobilu, tabletu, počítači nebo jiném zařízení, přizpůsobí se obsah webu na dané zařízení."
         },
         {
           "title": "Rychlost",
@@ -133,7 +134,7 @@
       "features": [
         {
           "title": "PPC Reklama",
-          "description": "Připravím Vám účinné kampaně v PPC systémech Google Ads a Sklik."
+          "description": "Připravím vám účinné kampaně v PPC systémech Google Ads a Sklik."
         },
         {
           "title": "SEO",
@@ -280,7 +281,7 @@
       },
       {
         "title": "KATKA MALINOVÁ",
-        "description": "Pro fotografku Katku Malinovou jsem vytvořil prezentační web, kde nabízí své podnikatelské služby a zobrazuje své portfólio.",
+        "description": "Pro fotografku Katku Malinovou jsem vytvořil prezentační web, kde nabízí své podnikatelské služby a zobrazuje své portfolio.",
         "tags": [
           "NÁVRH WEBU",
           "PROGRAMOVÁNÍ",
@@ -299,7 +300,7 @@
       },
       {
         "title": "PHAMILY RESIDENCE",
-        "description": "Pro rezidenci sídlící v Da Nang ve Vietnamu jsem vytvořil prezentační web s rezervačním systémem pro rezervaci pokojů.",
+        "description": "Pro rezidenci sídlící v Da Nangu ve Vietnamu jsem vytvořil prezentační web s rezervačním systémem pro rezervaci pokojů.",
         "tags": [
           "NÁVRH WEBU A LOGA",
           "PROGRAMOVÁNÍ",
@@ -340,7 +341,7 @@
       },
       {
         "title": "DENIS FUECO",
-        "description": "Pro známého fotografa jsem vytvořil prezentační web nabízející své služby s portfóliem a e-shopem, díky čemuž má Denis možnost prodávat své presety online.",
+        "description": "Pro známého fotografa jsem vytvořil prezentační web nabízející své služby s portfoliem a e-shopem, díky čemuž má Denis možnost prodávat své presety online.",
         "tags": [
           "NÁVRH WEBU",
           "PROGRAMOVÁNÍ",
@@ -351,7 +352,7 @@
       },
       {
         "title": "MAJI",
-        "description": "Pro více než 10 let působící firmu Maji s několika pobočkami jsem vytvořil E-shop nabízející malířské produkty.",
+        "description": "Pro více než 10 let působící firmu Maji s několika pobočkami jsem vytvořil e-shop nabízející malířské produkty.",
         "tags": [
           "PROGRAMOVÁNÍ",
           "KÓDOVÁNÍ",
@@ -361,7 +362,7 @@
       },
       {
         "title": "LILI BEAUTY",
-        "description": "Pro makeup a hairstyle artistku jsem vytvořil webovou stránku s portfóliem a e-shopem.",
+        "description": "Pro makeup a hairstyle artistku jsem vytvořil webovou stránku s portfoliem a e-shopem.",
         "tags": [
           "NÁVRH WEBU",
           "PROGRAMOVÁNÍ",
@@ -437,7 +438,8 @@
           "WORDPRESS"
         ]
       }
-    ]
+    ],
+    "offline": "Projekt již není online"
   },
   "testimonials": {
     "heading": "RECENZE",
@@ -517,7 +519,7 @@
       },
       {
         "question": "Jaké lokality pokrýváte?",
-        "answer": "Již roky pracuji remote/vzdálenou spoluprací s podniky všech velikostí. Pracoval jsem s klienty se sídlem v Praze, Brně, Londýně, Saigonu, Da Nang, Bruchsal, Berlíně."
+        "answer": "Již roky pracuji remote/vzdálenou spoluprací s podniky všech velikostí. Pracoval jsem s klienty se sídlem v Praze, Brně, Londýně, Saigonu, Da Nangu, Bruchsal, Berlíně."
       },
       {
         "question": "Jaký je rozdíl mezi webovým designérem na volné noze a webovým vývojářem na volné noze?",
@@ -525,7 +527,7 @@
       },
       {
         "question": "Jaké služby nabízíte?",
-        "answer": "PPC reklamy, SEO, Branding a firemní identita, Wireframy a prototyping, User experience design (UX), User interface design (UI), Design mobilní aplikace, Bannery a obsah pro sociální sítě, Animace, Tiskový materiál, Kódování, Programování, Správa webu, E-shopy"
+        "answer": "PPC reklamy, SEO, Branding a firemní identita, Wireframy a prototyping, User experience design (UX), User interface design (UI), Design mobilní aplikace, Bannery a obsah pro sociální sítě, Animace, Tiskový materiál, Kódování, Programování, Správa webu, e-shopy"
       }
     ],
     "stats": [
@@ -556,7 +558,10 @@
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
     "callMe": "ZAVOLEJTE MI",
-    "phone": "+420 777 224 577"
+    "phone": "+420 777 224 577",
+    "companyId": "IČO",
+    "registeredOffice": "Sídlo",
+    "privacy": "Zásady ochrany osobních údajů"
   },
   "contactForm": {
     "heading": "Kontaktní formulář",
@@ -575,17 +580,19 @@
     },
     "servicesLabel": "Jaké služby vás zajímají?",
     "services": [
-      "Webová stránka",
+      "Tvorba webů",
       "E-shop",
-      "Marketingová kampaň",
-      "Správa webu",
-      "Optimalizace"
+      "SEO",
+      "PPC",
+      "Grafický design",
+      "Automatizace",
+      "Správa webu"
     ],
     "messageLabel": "Vaše zpráva",
-    "messagePlaceholder": "Popište váš projekt...",
+    "messagePlaceholder": "Popište váš projekt…",
     "fileLabel": "Příloha (volitelně)",
     "submitButton": "Odeslat",
-    "submittingButton": "Odesílání...",
+    "submittingButton": "Odesílání…",
     "successMessage": "Děkujeme! Vaše zpráva byla odeslána. Brzy se vám ozveme.",
     "errorMessage": "Došlo k chybě. Prosím, zkuste to později, nebo napište na info@ledu.cz."
   },
@@ -605,7 +612,10 @@
       "submitButton": "ODESLAT",
       "successAlert": "Děkujeme za zprávu! Brzy se vám ozveme.",
       "callLabel": "Nebo mi rovnou zavolejte",
-      "phone": "+420 777 224 577"
+      "phone": "+420 777 224 577",
+      "h1": "Kontakt – nezávazná konzultace",
+      "privacyBefore": "Odesláním zprávy souhlasíte se",
+      "privacyLink": "zásadami ochrany osobních údajů"
     },
     "oMne": {
       "title": "O mně — web developer a designér | LEDU",
@@ -618,7 +628,7 @@
       "bio": [
         "Dělám promyšlené, přehledné, graficky zajímavé a jedinečné webové stránky postavené na redakčním systému WordPress.",
         "Tvorbě kompletních webů nebo jejich částí se profesionálně věnuji šestým rokem.",
-        "Zkušenosti jsem získal ve velkých korporátních firmách, kde jsem pracoval jako kodér/front-end developer (HTML, CSS, JS, WordPress) v Infonia, MagicWare, Web4All. Tyto zkušenosti využívám jako freelancer při tvorbě prezentačních webů a E-shopů postavených na redakčním systému WordPress, kterými se v současné době zabývám nejvíc.",
+        "Zkušenosti jsem získal ve velkých korporátních firmách, kde jsem pracoval jako kodér/front-end developer (HTML, CSS, JS, WordPress) v Infonia, MagicWare, Web4All. Tyto zkušenosti využívám jako freelancer při tvorbě prezentačních webů a e-shopů postavených na redakčním systému WordPress, kterými se v současné době zabývám nejvíc.",
         "Narodil jsem se v Praze a zde také žiju celý život.",
         "Ve volném čase rád posiluji venku, rád fotím venku a chodím po horách."
       ],
@@ -635,13 +645,15 @@
           "title": "KOMUNIKACE",
           "description": "Věřím v otevřenou a transparentní komunikaci. Pravidelně informuji o průběhu projektu a jsem vždy dostupný pro vaše dotazy."
         }
-      ]
+      ],
+      "h1": "O mně – web developer Duy Le"
     },
     "reference": {
       "title": "Reference — weby a e-shopy | LEDU",
       "seoDescription": "Weby a e-shopy, které jsem navrhl a naprogramoval. WordPress, Next.js, React, prezentační stránky i webové aplikace.",
       "heading1": "MÉ PRÁCE",
-      "heading2": "PRO KLIENTY"
+      "heading2": "PRO KLIENTY",
+      "h1": "Reference – weby a e-shopy"
     },
     "blog": {
       "title": "Blog o tvorbě webů a SEO | LEDU",
@@ -684,7 +696,8 @@
         }
       ],
       "readMoreButton": "Přečíst článek",
-      "relatedHeading": "Související služby"
+      "relatedHeading": "Související služby",
+      "h1": "Blog o tvorbě webů a SEO"
     },
     "serviceUi": {
       "includedHeading": "Co je součástí",
@@ -987,10 +1000,40 @@
         ],
         "articles": []
       }
-    ]
+    ],
+    "privacy": {
+      "title": "Zásady ochrany osobních údajů | LEDU",
+      "description": "Zásady zpracování osobních údajů na webu LEDU. Plné znění se připravuje.",
+      "h1": "Zásady ochrany osobních údajů",
+      "intro": "TODO: doplnit úvod zásad. Tohle není finální právní text.",
+      "sections": [
+        {
+          "heading": "Správce údajů",
+          "body": "TODO: jméno, IČO, sídlo a kontaktní e-mail správce."
+        },
+        {
+          "heading": "Jaké údaje a proč",
+          "body": "TODO: účely zpracování, právní tituly a kategorie údajů z kontaktního formuláře."
+        },
+        {
+          "heading": "Doba uchování a příjemci",
+          "body": "TODO: doby uchování, příjemci a případné předání mimo EU."
+        },
+        {
+          "heading": "Vaše práva",
+          "body": "TODO: práva subjektu údajů a kontakt na dozorový úřad."
+        }
+      ]
+    }
   },
   "person": {
     "name": "Duy Le",
     "jobTitle": "Web developer a designér"
+  },
+  "notFound": {
+    "title": "Stránka nenalezena",
+    "text": "Tahle adresa na webu není. Vraťte se na úvod nebo napište.",
+    "home": "Úvod",
+    "contact": "Kontakt"
   }
 }

@@ -4,7 +4,8 @@
     "description": "Websites and e-shops built with WordPress, Next.js and React. SEO, PPC, graphic design and automation (n8n, Supabase, AI) for businesses."
   },
   "common": {
-    "scroll": "SCROLL"
+    "scroll": "SCROLL",
+    "skipToContent": "Skip to content"
   },
   "header": {
     "navigation": {
@@ -437,7 +438,8 @@
           "WORDPRESS"
         ]
       }
-    ]
+    ],
+    "offline": "This project is no longer online"
   },
   "testimonials": {
     "heading": "TESTIMONIALS",
@@ -556,7 +558,10 @@
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
     "callMe": "CALL ME",
-    "phone": "+420 777 224 577"
+    "phone": "+420 777 224 577",
+    "companyId": "Company ID",
+    "registeredOffice": "Registered office",
+    "privacy": "Privacy policy"
   },
   "contactForm": {
     "heading": "Contact Form",
@@ -575,11 +580,13 @@
     },
     "servicesLabel": "What services are you interested in?",
     "services": [
-      "Website",
+      "Websites",
       "E-shop",
-      "Marketing Campaign",
-      "Web Maintenance",
-      "Optimization"
+      "SEO",
+      "PPC",
+      "Graphic design",
+      "Automation",
+      "Web maintenance"
     ],
     "messageLabel": "Your Message",
     "messagePlaceholder": "Describe your project...",
@@ -605,7 +612,10 @@
       "submitButton": "SEND",
       "successAlert": "Thank you for your message! I'll get back to you soon.",
       "callLabel": "Or call me directly",
-      "phone": "+420 777 224 577"
+      "phone": "+420 777 224 577",
+      "h1": "Contact – no-obligation consultation",
+      "privacyBefore": "By sending this message you agree to the",
+      "privacyLink": "privacy policy"
     },
     "oMne": {
       "title": "About me — web developer and designer | LEDU",
@@ -635,13 +645,15 @@
           "title": "COMMUNICATION",
           "description": "I believe in open and transparent communication. I regularly keep you informed about project progress and am always available for your questions."
         }
-      ]
+      ],
+      "h1": "About me – web developer Duy Le"
     },
     "reference": {
       "title": "References — websites and e-shops | LEDU",
       "seoDescription": "Websites and e-shops I designed and built. WordPress, Next.js, React, presentation sites and web applications.",
       "heading1": "MY WORK",
-      "heading2": "FOR CLIENTS"
+      "heading2": "FOR CLIENTS",
+      "h1": "References – websites and e-shops"
     },
     "blog": {
       "title": "Blog on web development and SEO | LEDU",
@@ -684,7 +696,8 @@
         }
       ],
       "readMoreButton": "Read Article",
-      "relatedHeading": "Related services"
+      "relatedHeading": "Related services",
+      "h1": "Blog on web development and SEO"
     },
     "serviceUi": {
       "includedHeading": "What is included",
@@ -987,10 +1000,40 @@
         ],
         "articles": []
       }
-    ]
+    ],
+    "privacy": {
+      "title": "Privacy policy | LEDU",
+      "description": "How LEDU handles personal data. The full policy is not written yet.",
+      "h1": "Privacy policy",
+      "intro": "TODO: write the introduction. This is not the final legal text.",
+      "sections": [
+        {
+          "heading": "Data controller",
+          "body": "TODO: name, company ID, registered office and contact email."
+        },
+        {
+          "heading": "What we process and why",
+          "body": "TODO: purposes, legal bases and categories of data from the contact form."
+        },
+        {
+          "heading": "Retention and recipients",
+          "body": "TODO: retention periods, recipients and any transfers outside the EU."
+        },
+        {
+          "heading": "Your rights",
+          "body": "TODO: data-subject rights and the supervisory authority."
+        }
+      ]
+    }
   },
   "person": {
     "name": "Duy Le",
     "jobTitle": "Web developer and designer"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address does not exist. Go back home or get in touch.",
+    "home": "Home",
+    "contact": "Contact"
   }
 }

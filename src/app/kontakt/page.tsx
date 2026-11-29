@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import { track } from '@vercel/analytics';
 import { Header, SideLabels, Footer } from '@/components';
+import LocalizedLink from '@/components/LocalizedLink';
 import PageTitle from '@/components/PageTitle';
 import { useTranslation } from '@/i18n/LanguageContext';
 
@@ -53,6 +55,7 @@ export default function ContactPage() {
       if (!response.ok) throw new Error('Failed to send');
 
       setSubmitStatus('success');
+      track('contact_submit_success');
       setFormData({ name: '', email: '', phone: '', services: [], message: '' });
     } catch (error) {
       setSubmitStatus('error');
@@ -67,11 +70,14 @@ export default function ContactPage() {
       <Header />
       <SideLabels />
 
-      <div className="pt-40 md:pt-32 pb-32 px-6 md:px-12">
+      <div id="main" tabIndex={-1} className="scroll-mt-28 pt-40 md:pt-32 pb-32 px-6 md:px-12 outline-none">
         <div className="max-w-2xl mx-auto">
-          <h1 className="font-condensed text-5xl md:text-7xl text-white uppercase mb-8 leading-none">
-            {pk.heading}<br />{pk.headingContinued}
+          <h1 className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-white md:text-base">
+            {pk.h1}
           </h1>
+          <p className="font-condensed text-5xl md:text-7xl text-white uppercase mb-8 leading-none">
+            {pk.heading}<br />{pk.headingContinued}
+          </p>
 
           {/* Call me */}
           <a
@@ -141,11 +147,11 @@ export default function ContactPage() {
             </div>
 
             {/* Services */}
-            <div>
-              <p id="contact-services-label" className="block text-white text-xs font-bold uppercase tracking-wider mb-4">
+            <fieldset className="min-w-0 border-0 p-0">
+              <legend className="block text-white text-xs font-bold uppercase tracking-wider mb-4">
                 {pk.servicesLabel}
-              </p>
-              <div className="flex flex-wrap gap-3" role="group" aria-labelledby="contact-services-label">
+              </legend>
+              <div className="flex flex-wrap gap-3">
                 {serviceOptions.map((service) => {
                   const pressed = formData.services.includes(service);
                   return (
@@ -165,7 +171,7 @@ export default function ContactPage() {
                   );
                 })}
               </div>
-            </div>
+            </fieldset>
 
             {/* Message */}
             <div>
@@ -218,6 +224,13 @@ export default function ContactPage() {
             >
               {isSubmitting ? cf.submittingButton : pk.submitButton}
             </button>
+            <p className="text-sm text-white/60">
+              {pk.privacyBefore}{' '}
+              <LocalizedLink href="/zasady-ochrany-osobnich-udaju" className="underline">
+                {pk.privacyLink}
+              </LocalizedLink>
+              .
+            </p>
           </form>
         </div>
       </div>

@@ -19,7 +19,7 @@ const SideLabels: React.FC = () => {
               transform: 'rotate(180deg)',
             }}
           >
-            <span className="text-white/60 text-xs font-bold tracking-widest">
+            <span className="bg-[#0a0a0a] px-1 text-xs font-bold tracking-widest text-white">
               {scrollText}
             </span>
           </div>
@@ -36,7 +36,7 @@ const SideLabels: React.FC = () => {
           <div className="w-0.5 h-4 bg-white/30" />
           <div className="w-1.5 h-1.5 rounded-full bg-white/30 animate-bounce" />
         </div>
-        <span className="text-white/60 text-xs font-bold tracking-widest">
+        <span className="bg-[#0a0a0a] px-2 py-1 text-xs font-bold tracking-widest text-white">
           {scrollText}
         </span>
       </div>

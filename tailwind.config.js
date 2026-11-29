@@ -15,8 +15,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        condensed: ["Oswald", "sans-serif"],
+        sans: ["var(--font-inter)", "sans-serif"],
+        condensed: ["var(--font-oswald)", "sans-serif"],
       },
     },
   },

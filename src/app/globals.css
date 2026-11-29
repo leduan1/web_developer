@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -17,7 +15,7 @@ html {
 body {
   background-color: #0a0a0a;
   color: white;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-inter), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -43,7 +41,7 @@ body {
 
 /* Condensed font for headings */
 .font-condensed {
-  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  font-family: var(--font-oswald), 'Arial Narrow', sans-serif;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;

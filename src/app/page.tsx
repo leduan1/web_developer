@@ -20,7 +20,7 @@ export default function Home() {
       <Header />
       <SideLabels />
 
-      {/* Main content sections */}
+      <div id="main" tabIndex={-1} className="scroll-mt-28 outline-none">
       <Hero />
       <Testimonials />
       <Services />
@@ -29,6 +29,7 @@ export default function Home() {
 
       {/* Footer with contact button */}
       <Footer />
+      </div>
     </main>
   );
 }

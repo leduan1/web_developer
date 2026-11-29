@@ -4,10 +4,10 @@ import { siteConfig, getCanonicalUrl, Locale } from '@/config/site';
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
+  // Blog posts are noindex until they have a full article, so they stay out of the sitemap.
   const paths = [
     ...siteConfig.pages,
     ...siteConfig.servicePages,
-    ...siteConfig.blogSlugs.map((slug) => `/blog/${slug}`),
   ];
 
   for (const page of paths) {

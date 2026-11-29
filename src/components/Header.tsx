@@ -1,8 +1,15 @@
 'use client';
 
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import LocalizedLink from './LocalizedLink';
 import { useTranslation, Language } from '@/i18n/LanguageContext';
+
+function hrefForLanguage(pathname: string, code: Language): string {
+  const clean = pathname.replace(/^\/(en|vi|ru)(?=\/|$)/, '') || '/';
+  if (code === 'cs') return clean;
+  return `/${code}${clean === '/' ? '' : clean}`;
+}
 
 const languages: { code: Language; label: string; name: string }[] = [
   { code: 'cs', label: 'CZ', name: 'Čeština' },
@@ -18,12 +25,13 @@ function LanguageSwitcher({
   inMenu?: boolean;
   forceClose?: boolean;
 }) {
-  const { t, language, setLanguage } = useTranslation();
+  const { t, language } = useTranslation();
   const [open, setOpen] = useState(false);
   const [focusIndex, setFocusIndex] = useState<number | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const optionRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const pathname = usePathname() || '/';
   const reactId = useId();
   const listId = `${reactId}-list`;
   const label = t('header.languageLabel') as string;
@@ -91,7 +99,7 @@ function LanguageSwitcher({
     }
   };
 
-  const onOptionKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+  const onOptionKeyDown = (event: React.KeyboardEvent<HTMLAnchorElement>, index: number) => {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       setFocusIndex((index + 1) % languages.length);
@@ -109,20 +117,15 @@ function LanguageSwitcher({
     }
   };
 
-  const choose = (code: Language) => {
-    close();
-    setLanguage(code);
-  };
-
   return (
     <div ref={rootRef} className={`relative ${inMenu ? 'flex flex-col items-center' : ''}`}>
       <button
         ref={buttonRef}
         type="button"
-        aria-haspopup="listbox"
+        aria-haspopup="true"
         aria-expanded={open}
         aria-controls={listId}
-        aria-label={`${label}: ${current.name}`}
+        aria-label={`${current.label} – ${label.charAt(0).toLowerCase()}${label.slice(1)}`}
         onClick={() => (open ? close() : openAt(activeIndex))}
         onKeyDown={onButtonKeyDown}
         className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2 text-sm font-semibold tracking-wider text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -140,7 +143,6 @@ function LanguageSwitcher({
       {open && (
         <div
           id={listId}
-          role="listbox"
           aria-label={label}
           className={`absolute z-50 min-w-[220px] border border-white/15 bg-[#0a0a0a] py-1 shadow-[0_12px_40px_rgba(0,0,0,0.45)] ${
             inMenu
@@ -151,20 +153,19 @@ function LanguageSwitcher({
           {languages.map((lang, index) => {
             const active = language === lang.code;
             return (
-              <button
+              <a
                 key={lang.code}
                 ref={(node) => {
                   optionRefs.current[index] = node;
                 }}
-                type="button"
-                role="option"
-                aria-selected={active}
-                aria-label={lang.name}
+                href={hrefForLanguage(pathname, lang.code)}
+                hrefLang={lang.code}
                 lang={lang.code}
+                aria-current={active ? 'page' : undefined}
                 tabIndex={-1}
-                onClick={() => choose(lang.code)}
+                onClick={() => close()}
                 onKeyDown={(event) => onOptionKeyDown(event, index)}
-                className={`flex w-full items-center gap-3 min-h-[44px] border-l-2 px-3 text-left text-sm focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white ${
+                className={`flex w-full items-center gap-3 min-h-[44px] border-l-2 px-3 text-left text-sm no-underline focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white ${
                   active
                     ? 'border-[#ED0D32] bg-white/[0.06] text-white'
                     : 'border-transparent text-[#e6e6e6] hover:bg-white/[0.06] hover:text-white'
@@ -172,7 +173,7 @@ function LanguageSwitcher({
               >
                 <span className="w-7 font-semibold tracking-wider">{lang.label}</span>
                 <span className="font-medium">{lang.name}</span>
-              </button>
+              </a>
             );
           })}
         </div>
@@ -313,7 +314,7 @@ const Header: React.FC = () => {
           <div className="pt-6 flex flex-col items-center gap-2">
             {isMenuOpen && <LanguageSwitcher inMenu />}
             <nav aria-label={servicesLabel} className="flex flex-col items-center gap-2">
-              <p className="text-white/40 text-xs font-bold uppercase tracking-widest">{servicesLabel}</p>
+              <p className="text-white/60 text-xs font-bold uppercase tracking-widest">{servicesLabel}</p>
               <ul className="flex flex-wrap justify-center gap-x-5">
                 {services.map((service) => (
                   <li key={service.href}>

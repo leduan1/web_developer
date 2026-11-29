@@ -4,7 +4,8 @@
     "description": "Thiết kế website và cửa hàng trực tuyến trên WordPress, Next.js và React. SEO, PPC, thiết kế đồ họa và tự động hóa (n8n, Supabase, AI)."
   },
   "common": {
-    "scroll": "CUỘN"
+    "scroll": "CUỘN",
+    "skipToContent": "Chuyển tới nội dung"
   },
   "header": {
     "navigation": {
@@ -437,7 +438,8 @@
           "WORDPRESS"
         ]
       }
-    ]
+    ],
+    "offline": "Dự án này không còn trực tuyến"
   },
   "testimonials": {
     "heading": "ĐÁNH GIÁ",
@@ -556,7 +558,10 @@
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
     "callMe": "GỌI CHO TÔI",
-    "phone": "+420 777 224 577"
+    "phone": "+420 777 224 577",
+    "companyId": "Mã số doanh nghiệp",
+    "registeredOffice": "Trụ sở",
+    "privacy": "Chính sách bảo vệ dữ liệu"
   },
   "contactForm": {
     "heading": "Biểu mẫu liên hệ",
@@ -575,11 +580,13 @@
     },
     "servicesLabel": "Bạn quan tâm đến những dịch vụ nào?",
     "services": [
-      "Trang Web",
-      "Cửa hàng trực tuyến",
-      "Chiến dịch marketing",
-      "Quản lý trang web",
-      "Tối ưu hóa"
+      "Thiết kế website",
+      "E-shop",
+      "SEO",
+      "PPC",
+      "Thiết kế đồ họa",
+      "Tự động hóa",
+      "Quản lý trang web"
     ],
     "messageLabel": "Tin nhắn của bạn",
     "messagePlaceholder": "Mô tả dự án của bạn...",
@@ -605,7 +612,10 @@
       "title": "Liên hệ — tư vấn không ràng buộc | LEDU",
       "seoDescription": "Đặt lịch tư vấn không ràng buộc. Website, e-shop, SEO, PPC, thiết kế đồ họa và tự động hóa (n8n, Supabase, AI).",
       "callLabel": "Hoặc gọi trực tiếp cho tôi",
-      "phone": "+420 777 224 577"
+      "phone": "+420 777 224 577",
+      "h1": "Liên hệ – tư vấn không ràng buộc",
+      "privacyBefore": "Khi gửi tin nhắn, bạn đồng ý với",
+      "privacyLink": "chính sách bảo vệ dữ liệu"
     },
     "oMne": {
       "heading": "VỀ TÔI",
@@ -635,13 +645,15 @@
         }
       ],
       "title": "Về tôi — lập trình viên web | LEDU",
-      "seoDescription": "Tôi là Duy, lập trình viên web và nhà thiết kế. Website trên WordPress, Next.js và React, cùng SEO, PPC, đồ họa và tự động hóa."
+      "seoDescription": "Tôi là Duy, lập trình viên web và nhà thiết kế. Website trên WordPress, Next.js và React, cùng SEO, PPC, đồ họa và tự động hóa.",
+      "h1": "Về tôi – lập trình viên web Duy Le"
     },
     "reference": {
       "heading1": "CÔNG VIỆC CỦA TÔI",
       "heading2": "CHO KHÁCH HÀNG",
       "title": "Dự án — website và e-shop | LEDU",
-      "seoDescription": "Các website và cửa hàng trực tuyến tôi đã thiết kế và lập trình. WordPress, Next.js, React và ứng dụng web."
+      "seoDescription": "Các website và cửa hàng trực tuyến tôi đã thiết kế và lập trình. WordPress, Next.js, React và ứng dụng web.",
+      "h1": "Dự án – website và e-shop"
     },
     "blog": {
       "heading": "Blog",
@@ -684,7 +696,8 @@
       "title": "Blog về thiết kế website và SEO | LEDU",
       "seoDescription": "Bài viết về thiết kế website, SEO, web design, PPC và marketing trực tuyến.",
       "backToBlog": "Quay lại blog",
-      "relatedHeading": "Dịch vụ liên quan"
+      "relatedHeading": "Dịch vụ liên quan",
+      "h1": "Blog về thiết kế website và SEO"
     },
     "serviceUi": {
       "includedHeading": "Phần việc gồm những gì",
@@ -987,10 +1000,40 @@
         ],
         "articles": []
       }
-    ]
+    ],
+    "privacy": {
+      "title": "Chính sách bảo vệ dữ liệu | LEDU",
+      "description": "Cách LEDU xử lý dữ liệu cá nhân. Bản đầy đủ chưa được soạn.",
+      "h1": "Chính sách bảo vệ dữ liệu",
+      "intro": "TODO: viết phần mở đầu. Đây chưa phải văn bản pháp lý cuối cùng.",
+      "sections": [
+        {
+          "heading": "Bên kiểm soát dữ liệu",
+          "body": "TODO: tên, mã số, trụ sở và email liên hệ."
+        },
+        {
+          "heading": "Dữ liệu nào và vì sao",
+          "body": "TODO: mục đích, cơ sở pháp lý và loại dữ liệu từ biểu mẫu liên hệ."
+        },
+        {
+          "heading": "Thời gian lưu và bên nhận",
+          "body": "TODO: thời gian lưu, bên nhận và việc chuyển ra ngoài EU."
+        },
+        {
+          "heading": "Quyền của bạn",
+          "body": "TODO: quyền của chủ thể dữ liệu và cơ quan giám sát."
+        }
+      ]
+    }
   },
   "person": {
     "name": "Duy Le",
     "jobTitle": "Lập trình viên web và nhà thiết kế"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "text": "Địa chỉ này không có trên website. Hãy về trang chủ hoặc liên hệ.",
+    "home": "Trang chủ",
+    "contact": "Liên hệ"
   }
 }

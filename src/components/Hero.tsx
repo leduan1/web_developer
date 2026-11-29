@@ -94,8 +94,7 @@ const Hero: React.FC = () => {
           </LocalizedLink>
         </ScrollReveal>
 
-        <ScrollReveal animation="scale" delay={3}>
-          <div className="mt-16 md:mt-24 w-full max-w-3xl mx-auto">
+        <div className="mt-16 md:mt-24 w-full max-w-3xl mx-auto">
             <div className="relative aspect-video bg-[#1a1a1a] rounded overflow-hidden border border-white/5">
               <Image
                 src="/images/hero-poster.webp"
@@ -114,12 +113,12 @@ const Hero: React.FC = () => {
                   playsInline
                   aria-hidden="true"
                 >
+                  <source src="/images/yt-bg-min.webm" type="video/webm" />
                   <source src="/images/yt-bg-min.mp4" type="video/mp4" />
                 </video>
               )}
             </div>
           </div>
-        </ScrollReveal>
       </div>
     </section>
   );

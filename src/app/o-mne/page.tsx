@@ -19,15 +19,18 @@ export default function AboutPage() {
       <SideLabels />
 
       {/* Hero section */}
-      <div className="pt-40 md:pt-32 pb-20 px-6 md:px-12">
+      <div id="main" tabIndex={-1} className="scroll-mt-28 pt-40 md:pt-32 pb-20 px-6 md:px-12 outline-none">
         <div className="max-w-7xl mx-auto">
-          <p className="text-white/60 text-sm uppercase tracking-wider mb-4">{po.briefHeading as string}</p>
-          <h1 className="font-condensed text-5xl md:text-7xl lg:text-8xl text-white uppercase leading-none mb-4">
-            {po.subheading1 as string}
+          <h1 className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-white md:text-base">
+            {po.h1 as string}
           </h1>
-          <h2 className="font-condensed text-5xl md:text-7xl lg:text-8xl text-white uppercase leading-none mb-12">
+          <p className="text-white/60 text-sm uppercase tracking-wider mb-4">{po.briefHeading as string}</p>
+          <p className="font-condensed text-5xl md:text-7xl lg:text-8xl text-white uppercase leading-none mb-4">
+            {po.subheading1 as string}
+          </p>
+          <p className="font-condensed text-5xl md:text-7xl lg:text-8xl text-white uppercase leading-none mb-12">
             {po.subheading2 as string}
-          </h2>
+          </p>
         </div>
       </div>
 
@@ -51,7 +54,7 @@ export default function AboutPage() {
 
             {/* Text content */}
             <div>
-              <h3
+              <h2
                 className="text-6xl md:text-7xl font-black uppercase tracking-tighter leading-none mb-8"
                 style={{
                   WebkitTextStroke: '1.5px rgba(255, 255, 255, 0.33)',
@@ -60,7 +63,7 @@ export default function AboutPage() {
                 }}
               >
                 {po.heading as string}
-              </h3>
+              </h2>
 
               {bio.map((paragraph, i) => (
                 <p key={i} className={`text-white/70 leading-relaxed ${i < bio.length - 1 ? 'mb-6' : 'mb-8'}`}>
@@ -75,13 +78,13 @@ export default function AboutPage() {
       {/* Values section */}
       <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
-          <h3 className="font-condensed text-3xl md:text-4xl text-white uppercase mb-12">
+          <h2 className="font-condensed text-3xl md:text-4xl text-white uppercase mb-12">
             {po.valuesHeading as string}
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {values.map((value, index) => (
               <div key={index} className="border border-white/10 rounded-lg p-6 hover:border-red-500/50 transition">
-                <h4 className="text-white font-bold text-lg mb-3">{value.title}</h4>
+                <h3 className="text-white font-bold text-lg mb-3">{value.title}</h3>
                 <p className="text-white/60 text-sm leading-relaxed">{value.description}</p>
               </div>
             ))}

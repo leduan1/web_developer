@@ -28,7 +28,7 @@ export default function BlogArticle({ slug }: { slug: string }) {
     <main className="min-h-screen bg-black text-white overflow-x-hidden">
       <Header />
       <SideLabels />
-      <article className="pt-40 md:pt-32 pb-24 px-6 md:px-12">
+      <article id="main" tabIndex={-1} className="scroll-mt-28 pt-40 md:pt-32 pb-24 px-6 md:px-12 outline-none">
         <div className="max-w-3xl mx-auto">
           <LocalizedLink
             href="/blog"
@@ -43,7 +43,7 @@ export default function BlogArticle({ slug }: { slug: string }) {
           <p className="text-white/70 text-lg leading-relaxed mb-12">{post.excerpt}</p>
           {related.length > 0 && (
             <nav aria-label={t('pages.blog.relatedHeading') as string} className="mb-12">
-              <h2 className="text-white/40 text-xs font-bold uppercase tracking-widest mb-2">
+              <h2 className="text-white/60 text-xs font-bold uppercase tracking-widest mb-2">
                 {t('pages.blog.relatedHeading') as string}
               </h2>
               <ul className="flex flex-col">

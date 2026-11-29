@@ -76,7 +76,7 @@ export const homepageProjects: Project[] = [
     title: 'DENIS FUECO & WORKSHOP',
     tags: ['NÁVRH WEBU', 'PROGRAMOVÁNÍ', 'KÓDOVÁNÍ', 'WORDPRESS', 'E-SHOP'],
     description: 'Po vytvoření informativního webu před pár lety se mi Denis opět ozval s rozšířením webu o novou podstránku Workshop se zakomponováním funkce e-shopu.',
-    website: 'https://denisfueco.com/spolu-workshop-vietnam-2024/',
+    website: 'https://denisfueco.com',
     image: 'Reference-DenisFueco_workshop.png',
     bgColor: '#8B6847',
   },
@@ -267,7 +267,22 @@ function lerpColor(a: string, b: string, t: number): string {
 }
 
 // Thumbnail component with wheel-scroll (like scrolling a webpage)
-const ScrollableThumbnail: React.FC<{ src: string; alt: string; website: string }> = ({ src, alt, website }) => {
+const OFFLINE_HOSTS = new Set([
+  'budevastobavit.cz',
+  'phamilyresidence.com',
+  'sukovaphotography.com',
+  'ptkoncept.cz',
+]);
+
+function projectIsOffline(website: string): boolean {
+  try {
+    return OFFLINE_HOSTS.has(new URL(website).hostname.replace(/^www\./, ''));
+  } catch {
+    return false;
+  }
+}
+
+const ScrollableThumbnail: React.FC<{ src: string; alt: string; website: string; priority?: boolean }> = ({ src, alt, priority = false }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const scrollPosRef = useRef(0);
@@ -345,6 +360,7 @@ const ScrollableThumbnail: React.FC<{ src: string; alt: string; website: string 
         src={src}
         alt={alt}
         fill
+        priority={priority}
         sizes="(max-width: 1024px) 100vw, 640px"
         quality={65}
         className="object-cover pointer-events-none"
@@ -513,14 +529,25 @@ const References: React.FC<{ projects?: Project[] }> = ({ projects = homepagePro
                 }}
                 className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
               >
-                {/* Image Container */}
-                <ScrollReveal animation={isEven ? 'left' : 'right'} className={isEven ? 'lg:order-1' : 'lg:order-2'}>
-                  <ScrollableThumbnail
-                    src={`/images/${project.image}`}
-                    alt={`${translatedProject.title} — ${t('references.imageAlt') as string}`}
-                    website={project.website}
-                  />
-                </ScrollReveal>
+                {/* First two images stay visible immediately; they are the LCP candidates. */}
+                {index < 2 ? (
+                  <div className={isEven ? 'lg:order-1' : 'lg:order-2'}>
+                    <ScrollableThumbnail
+                      src={`/images/${project.image}`}
+                      alt={`${translatedProject.title} — ${t('references.imageAlt') as string}`}
+                      website={project.website}
+                      priority
+                    />
+                  </div>
+                ) : (
+                  <ScrollReveal animation={isEven ? 'left' : 'right'} className={isEven ? 'lg:order-1' : 'lg:order-2'}>
+                    <ScrollableThumbnail
+                      src={`/images/${project.image}`}
+                      alt={`${translatedProject.title} — ${t('references.imageAlt') as string}`}
+                      website={project.website}
+                    />
+                  </ScrollReveal>
+                )}
 
                 {/* Content Container */}
                 <ScrollReveal animation={isEven ? 'right' : 'left'} delay={1} className={isEven ? 'lg:order-2' : 'lg:order-1'}>
@@ -546,17 +573,21 @@ const References: React.FC<{ projects?: Project[] }> = ({ projects = homepagePro
                     {translatedProject.description}
                   </p>
 
-                  <a
-                    href={project.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 text-white font-bold uppercase text-sm border-l-2 border-white pl-4 hover:text-red-300 hover:border-red-300 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    {visitWebButton}
-                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M7 17L17 7M17 7H7M17 7v10" />
-                    </svg>
-                  </a>
+                  {projectIsOffline(project.website) ? (
+                    <p className="text-sm text-white/60">{t('references.offline') as string}</p>
+                  ) : (
+                    <a
+                      href={project.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-3 text-white font-bold uppercase text-sm border-l-2 border-white pl-4 hover:text-red-300 hover:border-red-300 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      {visitWebButton}
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M7 17L17 7M17 7H7M17 7v10" />
+                      </svg>
+                    </a>
+                  )}
                 </ScrollReveal>
               </div>
             );

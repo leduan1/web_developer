@@ -77,6 +77,8 @@ export function buildBlogPostingJsonLd(input: {
     headline: input.headline,
     description: input.description,
     datePublished: input.datePublished,
+    dateModified: input.datePublished,
+    image: `${siteConfig.url}/opengraph-image.png`,
     inLanguage: input.locale,
     mainEntityOfPage: url,
     url,

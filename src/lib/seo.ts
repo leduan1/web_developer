@@ -34,7 +34,21 @@ function languageAlternates(path: string): Record<string, string> {
   return languages;
 }
 
-type PageCopy = { title: string; description: string };
+type PageCopy = {
+  title: string;
+  description: string;
+  /** Blog posts stay out of the index until they have a full article body. */
+  index?: boolean;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+};
+
+const OG_IMAGE = {
+  url: '/opengraph-image.png',
+  width: 1200,
+  height: 630,
+  alt: 'LEDU — Tvorba webů, SEO a PPC',
+};
 
 function resolvePage(locale: Locale, path: string): PageCopy | null {
   const dict: Dictionary = getDictionary(locale);
@@ -44,9 +58,13 @@ function resolvePage(locale: Locale, path: string): PageCopy | null {
     if (!slug || slug.includes('/')) return null;
     const post = dict.pages.blog.posts.find((item) => item.slug === slug);
     if (!post) return null;
+    const published = siteConfig.blogPublished[slug as keyof typeof siteConfig.blogPublished];
     return {
       title: `${post.title} | LEDU`,
       description: post.excerpt,
+      index: false,
+      ogType: 'article',
+      publishedTime: published,
     };
   }
 
@@ -66,6 +84,12 @@ function resolvePage(locale: Locale, path: string): PageCopy | null {
       return { title: dict.pages.blog.title, description: dict.pages.blog.seoDescription };
     case '/kontakt':
       return { title: dict.pages.kontakt.title, description: dict.pages.kontakt.seoDescription };
+    case '/zasady-ochrany-osobnich-udaju':
+      return {
+        title: dict.pages.privacy.title,
+        description: dict.pages.privacy.description,
+        index: false,
+      };
     default:
       return null;
   }
@@ -77,9 +101,11 @@ export function buildMetadata(locale: Locale, originalPathname: string): Metadat
   const page = resolvePage(locale, path);
 
   if (!page) {
+    const dict = getDictionary(locale);
     return {
       metadataBase: new URL(siteConfig.url),
-      title: { absolute: 'LEDU' },
+      title: { absolute: `${dict.notFound.title} | LEDU` },
+      description: dict.notFound.text,
       robots: { index: false, follow: false },
       alternates: { canonical: canonicalPath },
     };
@@ -106,30 +132,37 @@ export function buildMetadata(locale: Locale, originalPathname: string): Metadat
       'web developer',
       'Praha',
     ],
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: page.index === false
+      ? { index: false, follow: true }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-video-preview': -1,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+          },
+        },
     openGraph: {
-      type: 'website',
+      type: page.ogType ?? 'website',
       locale: OG_LOCALE[locale],
       alternateLocale,
       url: canonicalPath,
       siteName: siteConfig.name,
       title: page.title,
       description: page.description,
+      images: [OG_IMAGE],
+      ...(page.ogType === 'article' && page.publishedTime
+        ? { publishedTime: page.publishedTime, modifiedTime: page.publishedTime }
+        : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title: page.title,
       description: page.description,
+      images: [OG_IMAGE.url],
     },
     alternates: {
       canonical: canonicalPath,

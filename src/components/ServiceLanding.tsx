@@ -84,7 +84,7 @@ export default function ServiceLanding({ slug }: { slug: string }) {
     <main className="min-h-screen bg-black text-white overflow-x-hidden">
       <Header />
       <SideLabels />
-      <article className="pt-40 md:pt-32 pb-24 px-6 md:px-12">
+      <article id="main" tabIndex={-1} className="scroll-mt-28 pt-40 md:pt-32 pb-24 px-6 md:px-12 outline-none">
         <div className="max-w-3xl mx-auto">
           <h1 className="font-condensed text-5xl md:text-7xl lg:text-8xl text-white uppercase leading-none mb-8">
             {service.h1}
