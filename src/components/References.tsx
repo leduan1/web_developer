@@ -59,7 +59,7 @@ export const homepageProjects: Project[] = [
   {
     title: 'SCHLIEGER.CZ, SCHLIEGER.DE',
     tags: ['NÁVRH WEBU', 'PROGRAMOVÁNÍ', 'KÓDOVÁNÍ', 'WORDPRESS', 'E-SHOP'],
-    description: 'Redesign webu Schlieger.cz. Obrat klienta je 4 miliardy Kč. Ve vyhledávání je v top 3 pro fotovoltaiku a tepelná čerpadla.',
+    description: 'Redesign webu Schlieger.cz.',
     website: 'https://schlieger.cz',
     image: 'screencapture-schlieger-cz-2025-08-08-12_34_35-1.png',
     bgColor: '#DC2626',
