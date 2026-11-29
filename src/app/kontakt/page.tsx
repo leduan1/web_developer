@@ -21,6 +21,9 @@ export default function ContactPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  // Starts when /kontakt mounts. The API drops anything faster than 3s
+  // (and a raw timestamp), so this has to be the page-open time.
+  const [openedAt] = useState(() => Date.now());
 
   const handleServiceToggle = (service: string) => {
     setFormData((prev) => ({
@@ -31,10 +34,13 @@ export default function ContactPage() {
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
+
+    const companyField = new FormData(e.currentTarget).get('company');
+    const company = typeof companyField === 'string' ? companyField : '';
 
     try {
       const response = await fetch('/api/contact', {
@@ -47,14 +53,21 @@ export default function ContactPage() {
           countryCode: '',
           services: formData.services,
           message: formData.message,
+          company,
+          elapsed: Date.now() - openedAt,
         }),
       });
 
-      if (!response.ok) throw new Error('Failed to send');
+      const result = (await response.json().catch(() => null)) as {
+        success?: boolean;
+      } | null;
+      if (!response.ok || result?.success !== true) {
+        throw new Error('Failed to send');
+      }
 
       setSubmitStatus('success');
       setFormData({ name: '', email: '', phone: '', services: [], message: '' });
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -90,6 +103,29 @@ export default function ContactPage() {
           </a>
 
           <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Honeypot: off-screen, not display:none, so bots still fill it. */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '-9999px',
+                width: '1px',
+                height: '1px',
+                overflow: 'hidden',
+              }}
+            >
+              <label htmlFor="contact-company">Company</label>
+              <input
+                id="contact-company"
+                type="text"
+                name="company"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                defaultValue=""
+              />
+            </div>
+
             {/* Name */}
             <div>
               <label htmlFor="contact-name" className="block text-white text-xs font-bold uppercase tracking-wider mb-2">
@@ -183,20 +219,7 @@ export default function ContactPage() {
               />
             </div>
 
-            {/* File upload — not part of the JSON payload; the control stays optional. */}
-            <div>
-              <p className="block text-white text-xs font-bold uppercase tracking-wider mb-2">
-                {pk.fileLabel}
-              </p>
-              <label
-                htmlFor="contact-file"
-                className="border border-dashed border-white/20 rounded-lg p-6 text-center cursor-pointer hover:border-white/40 transition block"
-              >
-                <span className="text-white/40 text-sm">{pk.fileLabel}</span>
-                <span className="block text-white/30 text-xs mt-1">{pk.fileHint}</span>
-                <input id="contact-file" name="attachment" type="file" className="sr-only" />
-              </label>
-            </div>
+            <p className="text-white/60 text-sm">{pk.attachmentsNote}</p>
 
             {/* Status messages */}
             {submitStatus === 'success' && (

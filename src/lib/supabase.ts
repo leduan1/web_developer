@@ -20,28 +20,30 @@ export async function saveContactSubmission(data: {
   fileName?: string;
 }) {
   if (!supabase) {
-    console.warn('Supabase not configured — form submission logged to console');
-    console.log('Contact submission:', data);
-    return { success: true, data: null };
+    console.error('Supabase not configured — contact submission was not saved');
+    return { saved: false };
   }
 
-  const { data: result, error } = await supabase
-    .from('contacts')
-    .insert([
-      {
-        name: data.name,
-        email: data.email,
-        phone: `${data.countryCode}${data.phone}`,
-        services: data.services.join(', '),
-        message: data.message,
-        file_name: data.fileName,
-        created_at: new Date().toISOString(),
-      },
-    ])
-    .select();
+  // No `.select()`: the contacts table only has an INSERT policy, so asking
+  // PostgREST to return the row fails the whole request and nothing is stored.
+  const { error } = await supabase.from('contacts').insert([
+    {
+      name: data.name,
+      email: data.email,
+      phone: `${data.countryCode ?? ''}${data.phone ?? ''}`,
+      services: Array.isArray(data.services) ? data.services.join(', ') : '',
+      message: data.message,
+      file_name: data.fileName,
+      created_at: new Date().toISOString(),
+    },
+  ]);
 
-  if (error) throw new Error(error.message);
-  return { success: true, data: result };
+  if (error) {
+    console.error('Supabase insert error:', error);
+    return { saved: false };
+  }
+
+  return { saved: true };
 }
 
 /**
